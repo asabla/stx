@@ -54,34 +54,116 @@ def unpack_release():
             destination.write_bytes(data)
 
 
+def menu(label, content, css_class):
+    return (
+        f'<details class="menu {css_class}"><summary>{label}</summary>'
+        f'<div class="popover">{content}</div></details>'
+    )
+
+
 def navigation(current, prefix=""):
     links = []
     for path, label in NAV.items():
         state = ' aria-current="page"' if path == current else ""
         links.append(f'<a href="{prefix}{path}"{state}>{label}</a>')
 
-    return '<nav class="stx" aria-label="Documentation">' + "".join(links) + "</nav>"
+    docs = "".join(links[1:])
+    mobile = menu("Menu", docs, "mobile-nav")
+    return f"""
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <nav class="bar" aria-label="Documentation">
+        <a class="logo" href="{prefix}index.html">
+          <svg width="29" height="32" viewBox="0 0 29 32" aria-hidden="true">
+            <path fill="#ad9aff" d="M0 22l14-7 14 7-14 8z"/>
+            <path fill="#8462f3" d="M0 16l14-7 14 7-14 8z"/>
+            <path fill="#5b34d4" d="M0 10l14-7 14 7-14 8z"/>
+          </svg>STX
+        </a>
+        <div class="wide-nav">{docs}</div>
+        <a class="github" href="https://github.com/asabla/stx">GitHub
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M2 12L12 2M3 2H12V11" stroke="currentColor" stroke-width="1.6" fill="none"/>
+          </svg>
+        </a>
+        {mobile}
+      </nav>
+    </header>"""
+
+
+def section_index(article):
+    chapters = []
+    sections = re.findall(r'<section id="([\w-]+)"[^>]*>(.*?)</section>', article, re.S)
+    for number, (anchor, section) in enumerate(sections, 1):
+        title = (
+            "Overview"
+            if anchor == "overview"
+            else section.split("<h2>")[1].split("</h2>")[0]
+        )
+        chapters.append(f'<a href="#{anchor}"><span>{number:02}</span>{title}</a>')
+
+    if len(chapters) != 16:
+        raise ValueError("Check the chapter index against the approved STX edition.")
+    return (
+        '<nav class="chapters" aria-label="Specification contents">'
+        + "".join(chapters)
+        + "</nav>"
+    )
+
+
+def downloads():
+    files = {
+        PACKAGE: "Complete package · ZIP",
+        PACKAGE + ".sha256": "SHA-256 checksum",
+        RELEASE + ".md": "Markdown source",
+        "examples/1.0/ocr-tests.zip": "OCR test kit",
+    }
+    links = "".join(f'<a download href="{p}">{name}</a>' for p, name in files.items())
+    alternate = menu("More downloads", links, "download-menu")
+    return f"""
+    <div class="downloads">
+      <a class="primary" download href="{RELEASE}.pdf">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M9 2V12M5 8L9 12L13 8M2 12V16H16V12" stroke="currentColor"
+                stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+        </svg>Download PDF
+      </a>
+      {alternate}
+    </div>"""
+
+
+def reader(article):
+    chapters = section_index(article)
+    label = 'Contents <span class="current-title">Overview</span>'
+    mobile = menu(label, chapters, "mobile-contents")
+    article = article.replace('<details open="open">', "<details>")
+    article = article.replace(
+        '<div class="facts">', downloads() + '<div class="facts">', 1
+    )
+
+    return f"""
+    <div class="reader">
+      <aside class="sidebar"><div class="toc-label">Contents</div>{chapters}</aside>
+      {mobile}
+      {article}
+    </div>"""
 
 
 def publish_spec():
     directory = OUT / "spec"
     source = directory / (RELEASE + ".html")
-    downloads = {
-        RELEASE + ".pdf": "PDF",
-        PACKAGE: "Complete package",
-        PACKAGE + ".sha256": "SHA-256",
-        RELEASE + ".md": "Markdown",
-        "examples/1.0/ocr-tests.zip": "OCR test kit",
-    }
-    links = [f'<a download href="{p}">{name}</a>' for p, name in downloads.items()]
-    header = navigation("spec/index.html", "../")
-    header += '<div class="downloads">' + "".join(links) + "</div>"
-
     html = source.read_text(encoding="utf-8")
-    css = '<link rel="stylesheet" href="../site.css">'
-    html = html.replace("</head>", css + "</head>", 1)
-    html = html.replace("<body>", "<body>" + header, 1)
-    (directory / "index.html").write_text(html, encoding="utf-8")
+
+    # The offline edition has global styles for a different navigation layout.
+    head, body = html.split("<body>")
+    head = re.sub(r"<style>.*?</style>", "", head, flags=re.S)
+    assets = '<link rel="stylesheet" href="../site.css"><script defer src="../reader.js"></script>'
+    head = head.replace("</head>", assets + "</head>")
+
+    article, scripts = body.split("</main>")
+    header = navigation("spec/index.html", "../")
+    page = head + "<body>" + header + reader(article + "</main>") + scripts
+    (directory / "index.html").write_text(page, encoding="utf-8")
 
 
 def publish_guide(source):
@@ -95,8 +177,9 @@ def publish_guide(source):
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · STX 1.0</title><link rel="stylesheet" href="site.css"></head>
-<body>{navigation(current)}<main class="guide">{body}</main></body></html>"""
+<title>{title} · STX 1.0</title><link rel="stylesheet" href="site.css">
+<script defer src="reader.js"></script></head>
+<body>{navigation(current)}<main id="main" class="guide">{body}</main></body></html>"""
     (OUT / current).write_text(html, encoding="utf-8")
 
 
@@ -124,7 +207,8 @@ def build():
         shutil.rmtree(OUT)
     OUT.mkdir()
     (OUT / ".nojekyll").touch()
-    shutil.copy(ROOT / "docs/site.css", OUT)
+    for asset in ("site.css", "reader.js", "layers.svg"):
+        shutil.copy(ROOT / "docs" / asset, OUT)
 
     unpack_release()
     publish_spec()

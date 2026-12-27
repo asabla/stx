@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="218" viewBox="0 0 270 218" fill="none">
+  <title>Spatial text over a raster grid</title>
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".85" fill="#d9d4f4"/>
+    </pattern>
+    <pattern id="cells" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e7e1ff" stroke="#b3a5f8" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="glass" x2=".95" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#ede9ff"/>
+    </linearGradient>
+    <rect id="page" width="120" height="120" rx="6"/>
+    <path id="line" d="M17 0H98" stroke="#7858ec" stroke-width="4" stroke-linecap="round"/>
+  </defs>
+  <rect x="3" y="1" width="264" height="216" fill="url(#dots)"/>
+  <g transform="matrix(.91 .43 -.91 .43 135 100)">
+    <use href="#page" fill="#e7e1fc" transform="translate(6 6)"/>
+    <use href="#page" fill="#6942da" stroke="#5131b6" stroke-width="2"/>
+    <use href="#page" y="-6" x="-6" fill="url(#cells)" stroke="#6646d5" stroke-width="2"/>
+    <path d="M12 72V48H24V36H36V48H48V60H60V48H72V36H84V24H96V84H12Z" fill="#9981f5"/>
+    <path d="M12 72H24V60H36V72H48V84H84V72H96V96H12Z" fill="#6642d6"/>
+  </g>
+  <path d="M29 70V148M241 70V148M135 124V196" stroke="#7d63d9" stroke-dasharray="3 4"/>
+  <g transform="matrix(.91 .43 -.91 .43 135 54)">
+    <use href="#page" fill="#d7ccff" fill-opacity=".92" stroke="#795ae6" stroke-width="2"/>
+    <rect x="15" y="14" width="90" height="23" stroke="#7353e3" stroke-width="2" stroke-dasharray="5 3"/>
+    <rect x="15" y="48" width="44" height="56" fill="#a290f6"/>
+    <rect x="68" y="48" width="37" height="56" stroke="#7b60dd" stroke-width="2"/>
+  </g>
+  <g transform="matrix(.91 .43 -.91 .43 135 13)">
+    <use href="#page" fill="url(#glass)" stroke="#6642d6" stroke-width="2"/>
+    <text x="14" y="46" font-family="Arial, sans-serif" font-weight="bold" font-size="37" fill="#5740c6">Aa</text>
+    <path d="M69 26H102M69 37H93" stroke="#a392ee" stroke-width="5" stroke-linecap="round"/>
+    <use href="#line" y="65"/><use href="#line" y="77"/>
+    <path d="M17 89H73" stroke-width="4" stroke-linecap="round" stroke="#7858ec"/>
+  </g>
+</svg>
