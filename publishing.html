@@ -9,8 +9,21 @@ python tools/pages.py
 python -m http.server 8000 --directory _site
 </code></pre>
 <p>Open <a href="http://localhost:8000/">the local site</a>. Check the specification, the reconstruction slider and the PDF download. Stop the server with Ctrl+C.</p>
-<h2>Configure GitHub Pages</h2>
-<p>In <a href="https://github.com/asabla/stx/settings/pages">Settings → Pages</a>, select <strong>GitHub Actions</strong> as the source. Run <a href="https://github.com/asabla/stx/actions/workflows/pages.yml">Publish STX documentation</a> on main. A push to main rebuilds and publishes the site. Pull requests build the same artifact without deployment rights.</p>
+<h2>Publish an approved build</h2>
+<p>GitHub Pages publishes the root of the <strong>gh-pages</strong> branch. The <a href="https://github.com/asabla/stx/actions/workflows/pages.yml">documentation workflow</a> builds and checks the site on main and on pull requests. It has read access only. The repository environment only permits deployment from gh-pages.</p>
+<p>Use an authenticated Git checkout and a clean, current main branch. Run the build above from the approved commit. Publish the generated files in a separate worktree. The example uses rsync and a new directory beside this checkout. Only use that new directory as the destination, since obsolete generated files are removed.</p>
+<pre><code class="language-sh">git fetch origin main gh-pages
+git worktree add --detach ../stx-public origin/gh-pages
+rsync -a --delete --exclude=.git _site/ ../stx-public/
+git -C ../stx-public add --all
+git -C ../stx-public diff --cached --stat
+</code></pre>
+<p>Check the changes. If the output is correct and differs from the live branch, publish it with a Conventional Commit. Do not force a push.</p>
+<pre><code class="language-sh">git -C ../stx-public commit -m &quot;docs(pages): refresh the STX reference and guides&quot;
+git -C ../stx-public push origin HEAD:gh-pages
+git worktree remove ../stx-public
+</code></pre>
+<p>Check the <a href="https://github.com/asabla/stx/actions">Pages deployment</a> and the <a href="https://asabla.github.io/stx/spec/">published specification</a>. Compare the published ZIP checksum with the release checksum.</p>
 <h2>Update the specification</h2>
 <p>Use an approved STX release. Update the package and its matching checksum together. Keep the release ZIP intact. The build verifies its SHA-256 and the checksums inside it before staging the offline edition, figures, schemas and examples. The delivered snapshot is immutable; its archive links and PDF references preserve their historical destinations.</p>
 <p>When changing editions, update the package name in the builder and links in the README and guides. Check that the generated site uses relative paths. Do not edit generated files under <code>_site</code>.</p></main></body></html>
