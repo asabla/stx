@@ -10,9 +10,29 @@ python -m http.server 8000 --directory _site
 
 Open [the local site](http://localhost:8000/). Check the specification, the reconstruction slider and the PDF download. Stop the server with Ctrl+C.
 
-## Configure GitHub Pages
+## Publish an approved build
 
-In [Settings → Pages](https://github.com/asabla/stx/settings/pages), select **GitHub Actions** as the source. Run [Publish STX documentation](https://github.com/asabla/stx/actions/workflows/pages.yml) on main. A push to main rebuilds and publishes the site. Pull requests build the same artifact without deployment rights.
+GitHub Pages publishes the root of the **gh-pages** branch. The [documentation workflow](https://github.com/asabla/stx/actions/workflows/pages.yml) builds and checks the site on main and on pull requests. It has read access only. The repository environment only permits deployment from gh-pages.
+
+Use an authenticated Git checkout and a clean, current main branch. Run the build above from the approved commit. Publish the generated files in a separate worktree. The example uses rsync and a new directory beside this checkout. Only use that new directory as the destination, since obsolete generated files are removed.
+
+```sh
+git fetch origin main gh-pages
+git worktree add --detach ../stx-public origin/gh-pages
+rsync -a --delete --exclude=.git _site/ ../stx-public/
+git -C ../stx-public add --all
+git -C ../stx-public diff --cached --stat
+```
+
+Check the changes. If the output is correct and differs from the live branch, publish it with a Conventional Commit. Do not force a push.
+
+```sh
+git -C ../stx-public commit -m "docs(pages): refresh the STX reference and guides"
+git -C ../stx-public push origin HEAD:gh-pages
+git worktree remove ../stx-public
+```
+
+Check the [Pages deployment](https://github.com/asabla/stx/actions) and the [published specification](https://asabla.github.io/stx/spec/). Compare the published ZIP checksum with the release checksum.
 
 ## Update the specification
 

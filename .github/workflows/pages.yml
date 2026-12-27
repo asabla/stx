@@ -1,4 +1,4 @@
-name: Publish STX documentation
+name: Build STX documentation
 on:
   push:
     branches: [main]
@@ -21,21 +21,3 @@ jobs:
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: _site
-
-  publish:
-    needs: documentation
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Publish the verified documentation
-        id: deployment
-        uses: actions/deploy-pages@v5.0.1
