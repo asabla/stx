@@ -1,0 +1,5 @@
+cbor2==5.7.1
+Markdown==3.8.2
+ruff==0.14.10
+clang-format==20.1.8
+clang-tidy==20.1.0

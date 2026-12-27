@@ -1,0 +1,17 @@
+[package]
+name = "stx-abi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "stx"
+crate-type = ["cdylib", "staticlib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+stx-core = { path = "../stx-core" }

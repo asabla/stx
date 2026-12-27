@@ -1,0 +1,5 @@
+Checks: '-*,clang-analyzer-*,readability-function-size'
+WarningsAsErrors: '*'
+CheckOptions:
+  readability-function-size.StatementThreshold: 40
+  readability-function-size.NestingThreshold: 3

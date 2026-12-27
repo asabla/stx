@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+:root { color: #222633; font: 100%/1.65 system-ui, sans-serif; }
+body { margin: 0; }
+a { color: #5836bd; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #9777fa; outline-offset: 3px; }
+nav.stx { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; padding: 1.1rem max(5%, (100% - 58rem)/2); background: #191b29; }
+nav.stx a { color: white; font: 500 .94rem/1.6 system-ui, sans-serif; text-decoration: none; }
+nav.stx a:hover, nav.stx a[aria-current] { text-decoration: underline; }
+nav.stx a:first-child { font-size: 1.35rem; font-weight: 750; margin-right: auto; }
+main.guide, .downloads { max-width: 58rem; margin: auto; padding: 2rem; overflow-wrap: anywhere; }
+.guide h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -.035em; }
+.guide h2 { margin-top: 2rem; font-size: 1.42rem; }
+.guide h1 + p { font-size: 1.15rem; color: #475067; }
+.guide li { margin-bottom: .65rem; }
+.guide pre { background: #191b29; color: white; padding: 1rem; border-radius: .4rem; overflow-x: auto; }
+.guide code { font-size: .94rem; }
+.guide table { border-collapse: collapse; display: block; overflow-x: auto; }
+.guide th, .guide td { border-bottom: 1px solid #dadfe6; padding: .65rem 1rem; text-align: left; }
+.guide th { background: #f3f1fc; }
+.downloads { padding-bottom: 0; }
+.downloads a { display: inline-block; margin-right: 1.25rem; }
+@media print { nav.stx, .downloads { display: none; } }
