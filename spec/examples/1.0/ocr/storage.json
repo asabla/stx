@@ -1,0 +1,26 @@
+{
+  "single_page_bytes": {
+    "bilevel": {
+      "png": 229,
+      "rgba_png": 1383,
+      "stx": 1652
+    },
+    "grey": {
+      "png": 825,
+      "rgba_png": 2077,
+      "stx": 3776
+    },
+    "noisy": {
+      "png": 86906,
+      "rgba_png": 137923,
+      "stx": 128602
+    }
+  },
+  "zlib": "1.4",
+  "pillow": "13.0.0",
+  "ten_page_bytes": {
+    "repeated": 3825,
+    "separate": 14029,
+    "patched": 4028
+  }
+}

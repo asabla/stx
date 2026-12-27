@@ -1,0 +1,37 @@
+; STX Companion 1.0 - external UTF-8 JSON, not an STX archive member.
+; Closed maps, reject duplicate keys, invalid Unicode and unknown literals.
+stx-companion = {
+  profile: "STX-COMPANION",
+  version: "1.0",
+  output_sha256: digest,
+  inputs: [* digest],
+  evaluations: [* evaluation],
+  attachments: [* attachment]
+}
+digest = tstr .regexp "[0-9a-f]{64}"
+evaluation = {
+  feature: nonempty,
+  outcome: "preserved-exactly" / "preserved-approximately" /
+           "discarded" / "rejected" / "not-evaluated",
+  reason: nonempty,
+  ? output_page: 1..2147483647,
+  ? output_run: 0..2147483647
+}
+attachment = {
+  role: "source-transform" / "richer-geometry" / "processing-evidence",
+  sha256: digest,
+  media_type: nonempty,
+  schema_uri: nonempty,
+  ? uri: nonempty,
+  ? output_page: 1..2147483647,
+  ? output_run: 0..2147483647
+}
+nonempty = tstr .size (1..2147483647)
+; A run scope requires page scope. Scopes resolve in the output package.
+; Output and inputs identify complete immutable file bytes, not pixel hashes.
+; Input digests must be unique. Unknown input identity is an empty list,
+; not a fabricated digest. No input-selection completeness is implied.
+; schema_uri is an absolute URI identifying the attachment's data schema.
+; uri and media_type follow STX artifact rules. No automatic retrieval.
+; Absence of an evaluation means unknown, not preserved.
+; Digests bind bytes, not author identity. No self-hash of this companion.

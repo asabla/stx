@@ -1,0 +1,17 @@
+; STX OCR 1.0 - external UTF-8 JSON. Root: stx-ocr.
+; No BOM, duplicate keys, unknown fields or invalid Unicode.
+stx-ocr = {
+  profile: "STX-OCR",
+  version: "1.0",
+  output_sha256: tstr .regexp "[0-9a-f]{64}",
+  pages: [* layout-page]
+}
+layout-page = [* flow]
+flow = [+ entry]
+entry = [index: 0..2147483646, join-before: join]
+join = "none" / "space" / "line" / "hyphen"
+; Integers have no fraction or exponent. One array per manifest page.
+; Exactly one occurrence of every run index on its page. No empty flows.
+; First join is none. For hyphen the preceding run ends in U+002D.
+; Verify output_sha256 against the complete archive before resolving.
+; See section 16 for semantic checks, copy and search behavior.

@@ -1,0 +1,54 @@
+{
+  "scope": "Bounded fixtures; not full ZIP64 or producer certification",
+  "tests": [
+    {
+      "name": "complete-illustrated-page",
+      "expected": "accept"
+    },
+    {
+      "name": "later-copy-replaces-all-four-samples",
+      "expected": "accept"
+    },
+    {
+      "name": "uniform-page",
+      "expected": "accept"
+    },
+    {
+      "name": "missing-resource",
+      "expected": "invalid-reference"
+    },
+    {
+      "name": "negative-placement",
+      "expected": "invalid-format"
+    },
+    {
+      "name": "outside-page",
+      "expected": "invalid-format"
+    },
+    {
+      "name": "wrong-pixel-hash",
+      "expected": "integrity-error"
+    },
+    {
+      "name": "unknown-profile",
+      "expected": "invalid-format"
+    },
+    {
+      "name": "background-range",
+      "expected": "invalid-format"
+    },
+    {
+      "name": "truncated-resource",
+      "expected": "invalid-format"
+    },
+    {
+      "name": "graph-only-no-text",
+      "expected": "accept"
+    },
+    {
+      "name": "one-frame-animation-with-distinct-default",
+      "expected": "reject-external-reference"
+    }
+  ],
+  "pixel_digest": "3008dbc088f800e528f34fe476c95266b92376b81ab791c97bc585e044b55994"
+}

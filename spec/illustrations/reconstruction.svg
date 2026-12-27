@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" aria-labelledby="reconstruction-title reconstruction-desc" xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="295.2pt" viewBox="0 0 720 295.2" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="reconstruction-title">Deterministic reconstruction</title><desc id="reconstruction-desc">Initialize the background, copy complete resources in list order, hash dimensions and samples, and compare the expected digest. Mismatch is an integrity error.</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-12T19:41:31.517624</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 295.2 
+L 720 295.2 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 23.04 129.6 
+L 321.12 129.6 
+Q 326.88 129.6 326.88 123.84 
+L 326.88 31.68 
+Q 326.88 25.92 321.12 25.92 
+L 23.04 25.92 
+Q 17.28 25.92 17.28 31.68 
+L 17.28 123.84 
+Q 17.28 129.6 23.04 129.6 
+z
+" clip-path="url(#p86fb8756ff)" style="fill: #ffffff; stroke: #c5bfda; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 394.56 129.6 
+L 692.64 129.6 
+Q 698.4 129.6 698.4 123.84 
+L 698.4 31.68 
+Q 698.4 25.92 692.64 25.92 
+L 394.56 25.92 
+Q 388.8 25.92 388.8 31.68 
+L 388.8 123.84 
+Q 388.8 129.6 394.56 129.6 
+z
+" clip-path="url(#p86fb8756ff)" style="fill: #ffffff; stroke: #c5bfda; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 23.04 269.28 
+L 321.12 269.28 
+Q 326.88 269.28 326.88 263.52 
+L 326.88 171.36 
+Q 326.88 165.6 321.12 165.6 
+L 23.04 165.6 
+Q 17.28 165.6 17.28 171.36 
+L 17.28 263.52 
+Q 17.28 269.28 23.04 269.28 
+z
+" clip-path="url(#p86fb8756ff)" style="fill: #ffffff; stroke: #c5bfda; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 394.56 269.28 
+L 692.64 269.28 
+Q 698.4 269.28 698.4 263.52 
+L 698.4 171.36 
+Q 698.4 165.6 692.64 165.6 
+L 394.56 165.6 
+Q 388.8 165.6 388.8 171.36 
+L 388.8 263.52 
+Q 388.8 269.28 394.56 269.28 
+z
+" clip-path="url(#p86fb8756ff)" style="fill: #f5f3fc; stroke: #6641d9; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 328.879248 77.76 
+Q 357.83936 77.76 385.122421 77.76 
+" clip-path="url(#p86fb8756ff)" style="fill: none; stroke: #626a7a; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 379.922421 75.16 
+L 385.122421 77.76 
+L 379.922421 80.36 
+z
+" clip-path="url(#p86fb8756ff)" style="fill: #626a7a; stroke: #626a7a; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 169.2 150.323906 
+Q 169.2 156.960578 169.2 161.920199 
+" clip-path="url(#p86fb8756ff)" style="fill: none; stroke: #626a7a; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 171.8 156.720199 
+L 169.2 161.920199 
+L 166.6 156.720199 
+z
+" clip-path="url(#p86fb8756ff)" style="fill: #626a7a; stroke: #626a7a; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 328.879248 217.44 
+Q 357.83936 217.44 385.122421 217.44 
+" clip-path="url(#p86fb8756ff)" style="fill: none; stroke: #626a7a; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 379.922421 214.84 
+L 385.122421 217.44 
+L 379.922421 220.04 
+z
+" clip-path="url(#p86fb8756ff)" style="fill: #626a7a; stroke: #626a7a; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 543.6 129.6 
+L 543.6 145.44 
+L 356.4 145.44 
+L 356.4 148.32 
+L 169.2 148.32 
+" clip-path="url(#p86fb8756ff)" style="fill: none; stroke: #626a7a; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #222633" x="28.8" y="49.499062" transform="rotate(-0 28.8 49.499062)">1. Initialize</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; fill: #626a7a" transform="translate(28.8 76.458047)">Fill width × height pixels</text>
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; fill: #626a7a" transform="translate(28.8 93.304727)">with background RGBA</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #222633" x="400.32" y="49.381875" transform="rotate(-0 400.32 49.381875)">2. Copy resources</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; fill: #626a7a" transform="translate(400.32 76.458047)">Process placements in order.</text>
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; fill: #626a7a" transform="translate(400.32 93.304727)">Replace all four sample bytes.</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #222633" x="28.8" y="189.179062" transform="rotate(-0 28.8 189.179062)">3. Check samples</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; fill: #626a7a" transform="translate(28.8 216.138047)">Hash dimensions and the</text>
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; fill: #626a7a" transform="translate(28.8 232.984727)">final RGBA byte sequence.</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #222633" x="400.32" y="189.179062" transform="rotate(-0 400.32 189.179062)">4. Return verified raster</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; fill: #626a7a" transform="translate(400.32 216.138047)">Return samples only after</text>
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; fill: #626a7a" transform="translate(400.32 232.984727)">the expected digest matches.</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #626a7a" x="396" y="282.96" transform="rotate(-0 396 282.96)">Mismatch → integrity error</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p86fb8756ff">
+   <rect x="0" y="0" width="720" height="295.2"/>
+  </clipPath>
+ </defs>
+</svg>

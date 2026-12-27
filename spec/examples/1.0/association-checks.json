@@ -1,0 +1,42 @@
+[
+  {
+    "name": "missing-profile",
+    "expected": "reject"
+  },
+  {
+    "name": "missing-resources",
+    "expected": "reject"
+  },
+  {
+    "name": "duplicate-resource",
+    "expected": "reject"
+  },
+  {
+    "name": "wrong-resource-path",
+    "expected": "reject"
+  },
+  {
+    "name": "zero-resource-height",
+    "expected": "reject"
+  },
+  {
+    "name": "unknown-resource-field",
+    "expected": "reject"
+  },
+  {
+    "name": "unpaginated-source-origin",
+    "expected": "accept"
+  },
+  {
+    "name": "fake-zero-source-page",
+    "expected": "reject"
+  },
+  {
+    "name": "missing-origin-artifact",
+    "expected": "reject"
+  },
+  {
+    "name": "legacy-evidence-origin-fields",
+    "expected": "reject"
+  }
+]

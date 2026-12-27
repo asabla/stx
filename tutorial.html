@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial · STX 1.0</title><link rel="stylesheet" href="site.css"></head>
+<body><nav class="stx" aria-label="Documentation"><a href="index.html">STX</a><a href="spec/index.html">Specification</a><a href="tutorial.html" aria-current="page">Tutorial</a><a href="how-to.html">How-to</a><a href="reference.html">ABI reference</a><a href="explanation.html">Explanation</a><a href="publishing.html">Publishing</a></nav><main class="guide"><h1>Write your first page from C</h1>
+<p>Use Linux with a C11 compiler, rustup and Python 3.12. Start in the repository root. This exercise runs the same C program as the ABI build.</p>
+<h2>Build the library</h2>
+<pre><code class="language-sh">cargo build --locked --release -p stx-abi
+</code></pre>
+<p>Look for <code>libstx.so</code> and <code>libstx.a</code> in <code>target/release</code>. The first is a shared library. The second can be linked into an executable.</p>
+<h2>Create a page</h2>
+<p>Open <a href="https://github.com/asabla/stx/blob/main/tests/consumer.c">the C program</a>. Its eight input bytes represent two pixels. One is red. The other is transparent but still has RGB values. The encoder must retain those values.</p>
+<pre><code class="language-sh">cc -std=c11 -Iinclude tests/consumer.c -Ltarget/release -lstx -o target/consumer
+LD_LIBRARY_PATH=target/release target/consumer
+python -m zipfile -l target/example.stx
+</code></pre>
+<p>Expect three members: <code>manifest.json</code>, <code>pages/000001.cbor</code> and <code>resources/000000.rgba</code>. The program borrows the archive bytes, writes them to disk, then frees the handle.</p>
+<h2>Inspect the result</h2>
+<p>In an active Python virtual environment, run:</p>
+<pre><code class="language-sh">python -m pip install cbor2==5.7.1
+python tests/check_archive.py
+</code></pre>
+<p>A successful check exits without output. It verifies both ZIP headers, CBOR encoding, raster bytes and the digest. The page measures 1,000,000 by 500,000 normalized units. Its status is <code>not-processed</code>: no text extraction was attempted. Compare this with <a href="spec/index.html#examples">a page that has text</a>.</p></main></body></html>

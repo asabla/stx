@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABI reference · STX 1.0</title><link rel="stylesheet" href="site.css"></head>
+<body><nav class="stx" aria-label="Documentation"><a href="index.html">STX</a><a href="spec/index.html">Specification</a><a href="tutorial.html">Tutorial</a><a href="how-to.html">How-to</a><a href="reference.html" aria-current="page">ABI reference</a><a href="explanation.html">Explanation</a><a href="publishing.html">Publishing</a></nav><main class="guide"><h1>C ABI 1</h1>
+<p>SDK 0.1.0 targets STX 1.0 (27 December 2026). <a href="https://github.com/asabla/stx/blob/main/include/stx.h">stx.h</a> defines the C interface. Use the platform C calling convention and natural alignment. Do not pack the structures.</p>
+<h2>Input and ownership</h2>
+<p>Pass <code>stx_raster_t</code> by value. Fields in order: <code>uint32_t width</code>, <code>uint32_t height</code>, <code>const uint8_t *data</code>, <code>size_t length</code>. Dimensions are pixels in 1 through 2,147,483,647. Length is bytes. Supply exactly width × height × 4 bytes, up to 256 MiB. Use row-major sRGB RGBA8, straight alpha, no padding. Keep the bytes readable and immutable during each call.</p>
+<p>Pass non-null, writable, naturally aligned output slots. Slots must not overlap input or each other. On failure, outputs retain their previous values. The caller must supply valid storage. The library cannot detect dangling pointers or undersized allocations.</p>
+<h2>Functions</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stx_abi_version</td>
+<td>Returns 1. Compare with STX_ABI_VERSION before other calls.</td>
+</tr>
+<tr>
+<td>stx_normalize</td>
+<td>Scales an int32 value by 1,000,000 divided by a positive uint32 source width. Writes int32, with ties away from zero.</td>
+</tr>
+<tr>
+<td>stx_sample_digest</td>
+<td>Writes 32 raw digest bytes for the declared raster. The page stores their lowercase hexadecimal form.</td>
+</tr>
+<tr>
+<td>stx_encode_rgba</td>
+<td>Writes an owned opaque archive handle. One page, one resource, no runs, text status not-processed. Ordinary ZIP only.</td>
+</tr>
+<tr>
+<td>stx_archive_view</td>
+<td>Writes a borrowed constant byte pointer and size_t byte count. The view is valid until the archive is freed.</td>
+</tr>
+<tr>
+<td>stx_archive_free</td>
+<td>Frees an owned archive once. Accepts null. Do not use the platform allocator.</td>
+</tr>
+</tbody>
+</table>
+<p>Calls with separate handles can run concurrently. Multiple threads may read an immutable handle. Finish all reads before freeing it. The encoder retains no input pointer. The library does not fetch files, apply color transforms or perform OCR.</p>
+<h2>Status values</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 STX_OK</td>
+<td>Success</td>
+</tr>
+<tr>
+<td>1 STX_INVALID</td>
+<td>Null required pointer, invalid dimensions, zero denominator or wrong input length</td>
+</tr>
+<tr>
+<td>2 STX_RANGE</td>
+<td>Normalized value outside int32, or page height rounds to zero</td>
+</tr>
+<tr>
+<td>3 STX_LIMIT</td>
+<td>Input exceeds the implementation budget</td>
+</tr>
+<tr>
+<td>4 STX_INTERNAL</td>
+<td>Encoding failure or caught Rust panic</td>
+</tr>
+</tbody>
+</table>
+<p>These are SDK results, not STX validator categories. The SDK has no general reader or validator yet. Incompatible calling conventions, ownership changes or struct layouts require a new ABI major. Adding compatible symbols does not change the file format.</p></main></body></html>

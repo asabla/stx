@@ -1,0 +1,87 @@
+; STX 1.0 - normative CBOR page schema. Root: stx-page.
+; Exactly one CBOR item, no trailing bytes. RFC 8949 section 4.2.1.
+; Definite lengths, shortest encodings, bytewise sorted map keys.
+; Reject duplicate keys, floats, tags, unknown keys and literals.
+stx-page = {
+  0: 1000000,        ; page width
+  1: positive-int32, ; page height
+  2: [* text-run],   ; ordered runs
+  3: processing-status,
+  ? 4: page-reference,
+  ? 5: granularity,  ; page default; absent means unspecified
+  6: visual-page,
+  ? 7: source-origin
+}
+int32 = -2147483648..2147483647
+nonnegative-int32 = 0..2147483647
+positive-int32 = 1..2147483647
+processing-status = "complete" / "no-text" / "partial" /
+                    "failed" / "not-processed" / "unknown"
+granularity = "glyph" / "word" / "line" / "span" / "unspecified"
+page-reference = {
+  0: nonnegative-int32, ; optional external static PNG evidence
+  1: positive-int32,    ; width in pixels
+  2: positive-int32     ; height in pixels
+}
+source-origin = {
+  0: nonnegative-int32, ; original artifact ID
+  ? 1: positive-int32   ; original page ordinal, when meaningful
+}
+visual-page = {
+  0: positive-int32, ; output pixel width
+  1: positive-int32, ; output pixel height
+  2: [uint8, uint8, uint8, uint8], ; background R,G,B,A
+  3: [* placement],
+  4: "sample-exact",
+  5: tstr .regexp "[0-9a-f]{64}" ; reconstructed sample digest
+}
+uint8 = 0..255
+placement = [
+  resource: nonnegative-int32,
+  pixel-x: nonnegative-int32,
+  pixel-y: nonnegative-int32
+]
+text-run = [
+  x: int32,
+  y: int32,
+  width: nonnegative-int32,
+  height: nonnegative-int32,
+  z: int32,
+  text: tstr,
+  ? properties: run-properties
+]
+run-properties = {
+  ? 0: -180000..179999, ; clockwise millidegrees
+  ? 1: "horizontal-tb" / "vertical-rl" / "vertical-lr",
+  ? 2: "ltr" / "rtl",
+  ? 3: nonnegative-int32, ; text-source ID
+  ? 4: 0..10000,         ; source-reported confidence
+  ? 5: granularity       ; overrides the page default
+}
+; Empty run-properties maps are forbidden; omit element 7 instead.
+; Run count: 0..2147483647. complete requires at least one run.
+; no-text, failed and not-processed require zero runs.
+; partial and unknown permit any run count, including zero.
+; Visual dimensions determine the page aspect ratio by normal rounding.
+; Placements copy full resources at integer pixels in array order.
+; No blend, scale, rotation, interpolation, clipping or implicit text paint.
+; Copy all four sample bytes, including RGB when alpha is zero.
+; Resource rectangles must fit entirely inside the output pixel grid.
+; Empty placements define a uniform background page.
+; Digest: SHA-256("STX-RGBA8" + 0x00 + width_u32be + height_u32be
+;                 + final row-major interleaved RGBA bytes).
+; Ref key 0 resolves to image/png. Match visual width and height.
+; Static PNG Third Edition only: forbid acTL, fcTL and fdAT chunks.
+; Origin key 0 resolves to an external artifact. Omit origin key 1 for
+; an unpaginated source; do not invent a page number.
+; Run key 5 overrides page key 5; absent at both means unspecified.
+; Text uses valid Unicode scalar values in logical order on one line.
+; Forbid U+000A, U+000B, U+000C, U+000D, U+0085, U+2028, U+2029.
+; No silent normalization, trimming, expansion or character reordering.
+; Preserve negative x/y, out-of-page bounds, zero bounds and empty text.
+; Edge sums use at least signed 64-bit arithmetic.
+; Bounds are page-aligned; orientation MUST NOT rotate them again.
+; Lower z paints first; equal z uses run order. Neither is reading order.
+; Missing orientation, writing mode and base direction are unspecified.
+; Confidence is not necessarily a probability or comparable by source.
+; All normative Unicode, reference, geometry and package rules apply.

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publishing · STX 1.0</title><link rel="stylesheet" href="site.css"></head>
+<body><nav class="stx" aria-label="Documentation"><a href="index.html">STX</a><a href="spec/index.html">Specification</a><a href="tutorial.html">Tutorial</a><a href="how-to.html">How-to</a><a href="reference.html">ABI reference</a><a href="explanation.html">Explanation</a><a href="publishing.html" aria-current="page">Publishing</a></nav><main class="guide"><h1>Build and publish the documentation</h1>
+<p>Use Python 3.12 from the repository root in an active virtual environment.</p>
+<pre><code class="language-sh">python -m pip install Markdown==3.8.2
+python tools/pages.py
+python -m http.server 8000 --directory _site
+</code></pre>
+<p>Open <a href="http://localhost:8000/">the local site</a>. Check the specification, the reconstruction slider and the PDF download. Stop the server with Ctrl+C.</p>
+<h2>Configure GitHub Pages</h2>
+<p>In <a href="https://github.com/asabla/stx/settings/pages">Settings → Pages</a>, select <strong>GitHub Actions</strong> as the source. Run <a href="https://github.com/asabla/stx/actions/workflows/pages.yml">Publish STX documentation</a> on main. A push to main rebuilds and publishes the site. Pull requests build the same artifact without deployment rights.</p>
+<h2>Update the specification</h2>
+<p>Use an approved STX release. Update the package and its matching checksum together. Keep the release ZIP intact. The build verifies its SHA-256 and the checksums inside it before staging the offline edition, figures, schemas and examples. The delivered snapshot is immutable; its archive links and PDF references preserve their historical destinations.</p>
+<p>When changing editions, update the package name in the builder and links in the README and guides. Check that the generated site uses relative paths. Do not edit generated files under <code>_site</code>.</p></main></body></html>

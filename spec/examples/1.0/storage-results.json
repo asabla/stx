@@ -1,0 +1,79 @@
+{
+  "scope": "Equal declared RGBA8 target samples; synthetic images, no source-original retention or report bytes required in these cases. PNG inputs are externally resolved by the test harness; no delivery profile is implied.",
+  "rows": [
+    {
+      "family": "repeated-document",
+      "pages": 1,
+      "stx10_shared_bytes": 4897,
+      "stx10_unshared_fullpage_bytes": 6807,
+      "stx11_text_bytes": 423,
+      "one_unique_required_png_bytes": 6562,
+      "stx11_plus_deduplicated_png_bytes": 6985,
+      "target_pixel_bytes": 614400
+    },
+    {
+      "family": "repeated-document",
+      "pages": 10,
+      "stx10_shared_bytes": 7833,
+      "stx10_unshared_fullpage_bytes": 65437,
+      "stx11_text_bytes": 2107,
+      "one_unique_required_png_bytes": 6562,
+      "stx11_plus_deduplicated_png_bytes": 8669,
+      "target_pixel_bytes": 6144000
+    },
+    {
+      "family": "repeated-document",
+      "pages": 100,
+      "stx10_shared_bytes": 37110,
+      "stx10_unshared_fullpage_bytes": 651680,
+      "stx11_text_bytes": 18862,
+      "one_unique_required_png_bytes": 6562,
+      "stx11_plus_deduplicated_png_bytes": 25424,
+      "target_pixel_bytes": 61440000
+    },
+    {
+      "family": "repeated-noise",
+      "pages": 1,
+      "stx10_shared_bytes": 615251,
+      "stx10_unshared_fullpage_bytes": 615251,
+      "stx11_text_bytes": 381,
+      "one_unique_required_png_bytes": 615583,
+      "stx11_plus_deduplicated_png_bytes": 615964,
+      "target_pixel_bytes": 614400
+    },
+    {
+      "family": "repeated-noise",
+      "pages": 10,
+      "stx10_shared_bytes": 617450,
+      "stx10_unshared_fullpage_bytes": 6149877,
+      "stx11_text_bytes": 1687,
+      "one_unique_required_png_bytes": 615583,
+      "stx11_plus_deduplicated_png_bytes": 617270,
+      "target_pixel_bytes": 6144000
+    },
+    {
+      "family": "repeated-noise",
+      "pages": 100,
+      "stx10_shared_bytes": 639344,
+      "stx10_unshared_fullpage_bytes": 61496106,
+      "stx11_text_bytes": 14662,
+      "one_unique_required_png_bytes": 615583,
+      "stx11_plus_deduplicated_png_bytes": 630245,
+      "target_pixel_bytes": 61440000
+    },
+    {
+      "family": "unique-noise",
+      "pages": 1,
+      "stx10_shared_bytes": 615247,
+      "required_unique_png_bytes": 615581,
+      "target_pixel_bytes": 614400
+    },
+    {
+      "family": "unique-noise",
+      "pages": 10,
+      "stx10_shared_bytes": 6149836,
+      "required_unique_png_bytes": 6155829,
+      "target_pixel_bytes": 6144000
+    }
+  ]
+}

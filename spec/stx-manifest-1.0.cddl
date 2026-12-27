@@ -1,0 +1,64 @@
+; STX 1.0 - normative JSON manifest schema. Root: stx-manifest.
+; UTF-8, no BOM, duplicate keys or unpaired surrogates.
+; Integer fields use integer lexical form, without fractions/exponents.
+stx-manifest = {
+  format: "STX",
+  version: "1.0",
+  coordinate_base: 1000000,
+  pages: [* page-path],
+  producer: producer-record,
+  visual_profile: "rgba8-srgb-copy",
+  resources: [* raster-resource],
+  ? artifacts: [* artifact],
+  ? metadata: document-metadata,
+  ? sources: [* text-source],
+  ? extensions: []
+}
+page-path = tstr .regexp "pages/[0-9]{6,10}[.]cbor"
+id = 0..2147483647
+nonempty-text = tstr .size (1..2147483647)
+sha256 = tstr .regexp "[0-9a-f]{64}"
+producer-record = {
+  name: nonempty-text,
+  version: nonempty-text
+}
+artifact = {
+  id: id,
+  sha256: sha256,
+  media_type: nonempty-text,
+  ? uri: nonempty-text
+}
+document-metadata = {
+  ? title: tstr,
+  ? author: tstr
+}
+text-source = {
+  id: id,
+  type: "native" / "recognition" / "manual",
+  ? name: tstr
+}
+; All maps are closed. Unknown fields/literals are rejected.
+; Page count: 0..2147483647. Paths follow manifest order, starting at 1,
+; padded to at least 6 digits with no extra leading zeros.
+; IDs are unique within each table; all page/run references resolve.
+; Artifact IDs and text-source IDs are separate namespaces.
+; Digests identify exact complete external file bytes, not decoded pixels.
+; media_type is lowercase type/subtype with no parameters or whitespace;
+; both tokens use RFC 6838 restricted-name syntax, max 127 bytes each.
+; uri is an absolute URI per RFC 3986, no fragment or data scheme.
+; Do not fetch automatically. External bytes are not archive members.
+; Only manifest.json, listed pages and listed raster resources are members.
+; Every member uses independent ZIP DEFLATE, method 8.
+; Extensions are absent or empty. All normative package rules apply.
+
+; A resource body is raw RGBA8 bytes, not CBOR or PNG.
+; Its exact length is 4 * width * height. No row padding or headers.
+; Resource IDs are unique; every resource is used by at least one page.
+; Path: resources/ + decimal ID padded to at least 6 digits + .rgba.
+; Extra leading zeros are forbidden. All references resolve.
+raster-resource = {
+  id: id,
+  path: tstr .regexp "resources/[0-9]{6,10}[.]rgba",
+  width: 1..2147483647,
+  height: 1..2147483647
+}

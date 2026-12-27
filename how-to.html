@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How-to · STX 1.0</title><link rel="stylesheet" href="site.css"></head>
+<body><nav class="stx" aria-label="Documentation"><a href="index.html">STX</a><a href="spec/index.html">Specification</a><a href="tutorial.html">Tutorial</a><a href="how-to.html" aria-current="page">How-to</a><a href="reference.html">ABI reference</a><a href="explanation.html">Explanation</a><a href="publishing.html">Publishing</a></nav><main class="guide"><h1>Link the SDK and diagnose errors</h1>
+<h2>Choose a library</h2>
+<p>Open <a href="https://github.com/asabla/stx/actions/workflows/abi.yml">Build C ABI</a>, select a successful run and download its artifact. Match the CPU, operating system and runtime of your caller. Unpack it and add the included header directory to your compiler search path.</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Shared</th>
+<th>Static</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux x86-64, GNU</td>
+<td>libstx.so</td>
+<td>libstx.a</td>
+</tr>
+<tr>
+<td>macOS ARM64</td>
+<td>libstx.dylib</td>
+<td>libstx.a</td>
+</tr>
+<tr>
+<td>Windows x86-64, MSVC</td>
+<td>stx.dll with stx.dll.lib</td>
+<td>stx.lib</td>
+</tr>
+</tbody>
+</table>
+<p>On Linux or macOS, supply <code>-Iinclude -Llib -lstx</code> with the library flags after the object files. Configure a runtime library path for your application. On Windows, link the import library and place the DLL beside the executable. Use the same distribution for the header and library. For static linking, run <code>cargo rustc --release -p stx-abi -- --print native-static-libs</code> on your target to identify system dependencies.</p>
+<h2>Investigate a failed call</h2>
+<ol>
+<li>Compare the library's ABI version with the header. Check struct alignment, pointer width and calling convention before passing an image.</li>
+<li>Check that the input is contiguous RGBA8 and the length is exactly four times the pixel count. Keep the allocation alive until the call returns.</li>
+<li>For a range error, calculate the page height using the source width on both axes. Do not clamp an invalid height.</li>
+<li>For a limit error, compare the input against the <a href="reference.html">SDK budget</a>. A budget failure does not establish that a document is invalid.</li>
+<li>For a pixel mismatch, check channel order, alpha and the complete unmodified sample buffer. Use the <a href="spec/index.html#examples">visual examples</a> for comparison.</li>
+</ol>
+<h2>Report a reproducible fault</h2>
+<p>Use a synthetic image and include the platform, library version, operation, status, expected result and actual result. Remove private pixels, text, file paths and document identifiers. <a href="https://github.com/asabla/stx/issues">Open an issue</a>.</p></main></body></html>

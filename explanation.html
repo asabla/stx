@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explanation · STX 1.0</title><link rel="stylesheet" href="site.css"></head>
+<body><nav class="stx" aria-label="Documentation"><a href="index.html">STX</a><a href="spec/index.html">Specification</a><a href="tutorial.html">Tutorial</a><a href="how-to.html">How-to</a><a href="reference.html">ABI reference</a><a href="explanation.html" aria-current="page">Explanation</a><a href="publishing.html">Publishing</a></nav><main class="guide"><h1>Why rendering and recognition are separate</h1>
+<p>A page image answers “what did the page look like?” Text runs answer “what text did the source or recognizer supply, and where?” A verified image digest cannot tell whether a recognizer read a zero as the letter O.</p>
+<p>The first producer operation starts with a rendered page. It copies one full resource to pixel position (0, 0). That gives later storage optimizations an exact baseline. If a tiled representation changes even one hidden RGB byte under a transparent pixel, it has changed the target.</p>
+<p>A PDF adapter can extract reliable native text without recognizing it again. A scanned page can require OCR. A mixed page can require both. These adapters belong outside the shared ABI so that an application can create archives without installing document renderers or language models.</p>
+<h2>Reading order</h2>
+<p>Spatial order cannot resolve every two-column page or table. The optional <a href="spec/index.html#ocr">OCR layout record</a> specifies which runs belong together. It binds to the final archive bytes. Recompression can invalidate that binding even when the pixels stay identical.</p>
+<h2>Three version numbers</h2>
+<p>The format controls stored bytes. The SDK version identifies a software release. The ABI version describes how native callers exchange values. The historical text-only 1.0 and the current 1.0 share a version string. A reader must also check the visual profile and resource table. See <a href="spec/index.html#extensions">version identification</a>.</p></main></body></html>

@@ -1,0 +1,20 @@
+{
+  "profile": "STX-COMPANION",
+  "version": "1.0",
+  "output_sha256": "8009788fe1e0c87cbcea9637ba5766e805415fc1ba4fc550cf8c642b0e0375c4",
+  "inputs": [],
+  "evaluations": [
+    {
+      "feature": "declared-rgba8-target",
+      "outcome": "preserved-exactly",
+      "reason": "All reconstructed sample bytes match the fixture target.",
+      "output_page": 1
+    },
+    {
+      "feature": "original-source-fidelity",
+      "outcome": "not-evaluated",
+      "reason": "This is a synthetic specification fixture."
+    }
+  ],
+  "attachments": []
+}
